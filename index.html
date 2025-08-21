@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Inicial</title>
+    
+    <style>
+        /* Define a caixa de cada elemento para incluir padding e bordas no cálculo do tamanho total */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        /* Reseta a margem e o preenchimento padrão do corpo da página */
+        body {
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Contêiner principal da página, com cor de fundo e posição relativa para o pseudoelemento */
+        .site {
+            background-color: black;
+            height: 100dvh;
+            position: relative;
+            display: flex;
+            flex-direction: column; /* Empilha o cabeçalho e o conteúdo verticalmente */
+            justify-content: flex-start; /* Alinha os itens no topo do contêiner */
+            overflow: hidden;
+        }
+        
+        /* Cria um pseudoelemento para a imagem de fundo rotacionada */
+        .site::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 150%;
+            height: 150%;
+            background-image: url('./fone.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 15% auto;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        /* Estilização do cabeçalho */
+        .header {
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Estilização do logotipo */
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        /* Estilização do ícone do menu */
+        .menu-icon {
+            cursor: pointer;
+            width: 70px;
+            height: 70px;
+        }
+
+        /* Contêiner para o conteúdo principal, agora centralizado */
+        .conteudo {
+            display: flex;
+            flex-grow: 1; /* Permite que o contêiner de conteúdo ocupe o espaço restante */
+            color: white;
+            align-items: center; /* Centraliza verticalmente o texto "BEATPORT" */
+            justify-content: center; /* Centraliza horizontalmente o texto "BEATPORT" */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: large;
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="site">
+        <header class="header">
+            <p class="logo">CherryCode</p>
+            <img class="menu-icon" src="./menu-bar.png" alt="Ícone do menu">
+        </header>
+        <div class="conteudo">
+            <p>CHERRY</p>
+        </div>
+    </div>
+    
+</body>
+</html>
